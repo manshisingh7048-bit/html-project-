@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Safety Checker - Manshi Singh</title>
+<style>
+  body{font-family:Arial; background:#0f172a; color:white; padding:20px; text-align:center}
+  .box{background:#1e293b; padding:20px; border-radius:15px; margin:15px auto; max-width:500px; text-align:left}
+  input{width:95%; padding:12px; border-radius:8px; border:none; margin-top:10px; font-size:16px}
+  button{width:100%; padding:12px; background:#22c55e; border:none; border-radius:8px; font-size:17px; font-weight:bold; margin-top:10px; cursor:pointer}
+  .result{margin-top:12px; padding:12px; border-radius:8px; background:#334155; font-weight:bold}
+  h1{color:#22c55e; margin-bottom:5px}
+  h2{margin:0}
+  li{margin-bottom:8px; line-height:1.5}
+  .name-tag{background:#22c55e; color:black; display:inline-block; padding:6px 15px; border-radius:20px; font-weight:bold; margin:10px 0}
+</style>
+</head>
+<body>
+
+<h1>🛡️ Cyber Safety Checker</h1>
+<div class="name-tag">Made By: Manshi Singh</div>
+<p><b>ABES Engineering College</b><br>Cyber Security Project</p>
+
+<!-- 1. PASSWORD CHECKER -->
+<div class="box">
+  <h2>1. Password Checker</h2>
+  <input type="text" id="pass" placeholder="Apna password yahan likho...">
+  <button onclick="checkPass()">Check Password</button>
+  <div class="result" id="passResult">Result yahan aayega...</div>
+</div>
+
+<!-- 2. LINK CHECKER -->
+<div class="box">
+  <h2>2. Fake Link Detector</h2>
+  <input type="text" id="link" placeholder="Koi link paste karo... Ex: http://free-recharge.com">
+  <button onclick="checkLink()">Check Link</button>
+  <div class="result" id="linkResult">Result yahan aayega...</div>
+</div>
+
+<!-- 3. TIPS -->
+<div class="box">
+  <h2>3. Cyber Safety Tips</h2>
+  <ul>
+    <li>✅ Hamesha <b>2-Step Verification ON</b> rakho.</li>
+    <li>✅ Anjaan login ka message aaye to <b>No</b> dabao.</li>
+    <li>✅ Kisi bhi app ko <b>All Time Location</b> mat do.</li>
+    <li>✅ Free Recharge / Lottery wale link kabhi mat kholo.</li>
+    <li>✅ Ek hi password har jagah mat rakho.</li>
+  </ul>
+</div>
+
+<p style="font-size:13px; opacity:0.7">© 2026 Manshi Singh | ABES Engineering College</p>
+
+<script>
+function checkPass(){
+  let p = document.getElementById("pass").value;
+  let msg = "";
+  if(p.length < 6){
+    msg = "🔴 WEAK - Bahut chhota hai, kam se kam 8 akshar rakho";
+  } else if(p.length >= 8 && /[A-Z]/.test(p) && /[0-9]/.test(p) && /[!@#$%^&*]/.test(p)){
+    msg = "🟢 STRONG - Ekdum mast password hai!";
+  } else if(p.length >= 8){
+    msg = "🟡 MEDIUM - Capital Letter + Number + Symbol (@#$) bhi daalo";
+  } else {
+    msg = "🟡 MEDIUM - Thoda aur lamba karo";
+  }
+  document.getElementById("passResult").innerText = msg;
+}
+
+function checkLink(){
+  let l = document.getElementById("link").value.toLowerCase();
+  let msg = "";
+  if(l.includes("free") || l.includes("lottery") || l.includes("win") || l.includes("offer")){
+    msg = "🔴 DANGER! Lalach wala link hai, ye Phishing ho sakta hai. Mat kholo!";
+  } else if(l.startsWith("http://")){
+    msg = "🟡 RISKY! Isme http hai, https nahi hai. Safe nahi hai.";
+  } else if(l.startsWith("https://")){
+    msg = "🟢 SAFE Lag raha hai, par phir bhi naam dhyaan se dekho.";
+  } else {
+    msg = "🟡 Pehle poora link paste karo, https se shuru hona chahiye.";
+  }
+  document.getElementById("linkResult").innerText = msg;
+}
+</script>
+
+</body>
+</html>
